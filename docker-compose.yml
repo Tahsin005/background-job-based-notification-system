@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: notif_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: notif_db
+      POSTGRES_USER: notif_user
+      POSTGRES_PASSWORD: notif_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: notif_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
