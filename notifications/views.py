@@ -7,6 +7,7 @@ from rest_framework.views import APIView
 
 from .models import Notification
 from .serializers import NotificationSerializer
+from .tasks import send_notification
 
 logger = logging.getLogger(__name__)
 
@@ -30,12 +31,18 @@ class NotificationListCreateView(APIView):
                 user=request.user,
                 status=Notification.Status.SCHEDULED,
             )
-            # TODO: add celery task to send notification
-
+            # celery task to send notification
+            task = send_notification.apply_async(
+                args=[notification.id],
+                eta=notification.scheduled_time,
+            )
+            notification.celery_task_id = task.id
+            notification.save(update_fields=["celery_task_id"])
             logger.info(
-                f"Notification {notification.id} created by {request.user.email}"
+                f"Notification {notification.id} scheduled at {notification.scheduled_time} (task={task.id})"
             )
             return Response(serializer.data, status=status.HTTP_201_CREATED)
+
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
@@ -76,7 +83,10 @@ class NotificationRetryView(APIView):
         notification.status = Notification.Status.SCHEDULED
         notification.save(update_fields=["status", "updated_at"])
 
-        # TODO: add celery retry task to resend notification
+        # celery task to retrt send notification
+        task = send_notification.delay(notification.id)
+        notification.celery_task_id = task.id
+        notification.save(update_fields=["celery_task_id"])
 
         logger.info(f"Retry triggered for notification {notification.id}")
         return Response(
