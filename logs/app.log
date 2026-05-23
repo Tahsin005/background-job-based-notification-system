@@ -1,0 +1,6 @@
+[no-request] [INFO] 2026-05-23 13:56:57 django.utils.autoreload Watching for file changes with StatReloader
+[req-d1e010fa5a6d] [WARNING] 2026-05-23 13:58:04 django.request Bad Request: /api/notifications/
+[req-d1e010fa5a6d] [WARNING] 2026-05-23 13:58:04 django.server "POST /api/notifications/ HTTP/1.1" 400 160
+[req-7de9fbe4913f] [INFO] 2026-05-23 13:58:13 notifications.services.notification_service Notification 9 created and scheduled for 2026-05-23 13:59:00+00:00 (task=f5cd8c4f-4f97-47b9-bf64-a16ca8b43839)
+[req-7de9fbe4913f] [INFO] 2026-05-23 13:58:13 django.server "POST /api/notifications/ HTTP/1.1" 201 406
+[req-8d4ba07a1e83] [INFO] 2026-05-23 13:59:32 django.server "GET /api/notifications/ HTTP/1.1" 200 2944
