@@ -1,7 +1,7 @@
-from django.utils import timezone
 from rest_framework import serializers
 
 from .models import Notification
+from config.utils.validators import NotificationValidators
 
 
 class NotificationSerializer(serializers.ModelSerializer):
@@ -29,6 +29,10 @@ class NotificationSerializer(serializers.ModelSerializer):
         )
 
     def validate_scheduled_time(self, value):
-        if value <= timezone.now():
-            raise serializers.ValidationError("scheduled_time must be in the future.")
-        return value
+        return NotificationValidators.validate_scheduled_time(value)
+
+    def validate_title(self, value):
+        return NotificationValidators.validate_title(value)
+
+    def validate_message(self, value):
+        return NotificationValidators.validate_message(value)
