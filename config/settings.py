@@ -43,7 +43,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'corsheaders',
 
-    'users'
+    'users',
+    'notifications',
 ]
 
 AUTH_USER_MODEL = 'users.User'

@@ -10,7 +10,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ('id', 'username', 'email', 'password')
+        fields = ("id", "username", "email", "password")
 
     def create(self, validated_data):
         return User.objects.create_user(**validated_data)
@@ -19,9 +19,9 @@ class RegisterSerializer(serializers.ModelSerializer):
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
         data = super().validate(attrs)
-        data['user'] = {   # type: ignore[assignment]
-            'id': self.user.id,  # type: ignore[union-attr]
-            'username': self.user.username,  # type: ignore[union-attr]
-            'email': self.user.email,  # type: ignore[union-attr]
+        data["user"] = {  # type: ignore[assignment]
+            "id": self.user.id,  # type: ignore[union-attr]
+            "username": self.user.username,  # type: ignore[union-attr]
+            "email": self.user.email,  # type: ignore[union-attr]
         }
         return data
